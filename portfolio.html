@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aadhya's Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #24292e;
+            padding: 1rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 1rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(120deg, #89f7fe, #66a6ff);
+            color: white;
+            flex-wrap: wrap;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 2rem;
+            border: 5px solid white;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            padding: 3rem;
+            background-color: #ffffff;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section h3 {
+            margin-top: 2rem;
+            font-size: 1.3rem;
+            color: #444;
+        }
+
+        .section ul {
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #24292e;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-pic {
+                margin: 0 0 1rem 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>Aadhya's Portfolio</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <img src="https://via.placeholder.com/180" alt="My Photo" class="profile-pic" />
+        <div class="hero-text">
+            <h2>Hi, I'm Aadhya — Web Developer</h2>
+            <p>I create responsive, user-friendly websites using HTML, CSS, and JavaScript. Passionate about building
+                experiences that are fast, accessible, and delightful.</p>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>Hello! I'm Aadhya, a passionate web developer with a love for clean design and intuitive user interfaces.</p>
+
+        <h3>🎓 Education</h3>
+        <ul>
+            <li>Bachelor of Technology in Computer Science – XYZ University</li>
+            <li>Front-End Web Development – Online Courses & Bootcamps</li>
+        </ul>
+
+        <h3>💼 Experience</h3>
+        <ul>
+            <li>Intern – Frontend Developer at WebSoft Inc.</li>
+            <li>Freelance Projects – Built websites for local businesses and NGOs</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2025 Aadhya Jain. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .weather-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background: #ff9800;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        #errorMessage {
+            color: yellow;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌤 Instant Weather App</h1>
+    <p>Type a city name or use your location.</p>
+
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <button onclick="getWeatherByCity()">Search</button>
+    <button onclick="getWeatherByLocation()">Use My Location</button>
+
+    <div id="errorMessage"></div>
+
+    <div id="weatherInfo" class="weather-box" style="display:none;">
+        <h2 id="displayCity"></h2>
+        <h3 id="displayTemp"></h3>
+        <p id="displayWind"></p>
+    </div>
+
+    <script>
+        async function getCoordsFromCity(city) {
+            let res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`);
+            let data = await res.json();
+            if (!data.results || data.results.length === 0) throw new Error("City not found");
+            return { lat: data.results[0].latitude, lon: data.results[0].longitude, name: data.results[0].name };
+        }
+
+        async function fetchWeather(lat, lon, cityName) {
+            let res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+            let data = await res.json();
+            let weather = data.current_weather;
+            document.getElementById("weatherInfo").style.display = "block";
+            document.getElementById("displayCity").textContent = cityName;
+            document.getElementById("displayTemp").textContent = `Temperature: ${weather.temperature}°C`;
+            document.getElementById("displayWind").textContent = `Wind Speed: ${weather.windspeed} km/h`;
+            document.getElementById("errorMessage").textContent = "";
+        }
+
+        async function getWeatherByCity() {
+            try {
+                let city = document.getElementById("cityInput").value.trim();
+                if (!city) throw new Error("Please enter a city name");
+                let coords = await getCoordsFromCity(city);
+                fetchWeather(coords.lat, coords.lon, coords.name);
+            } catch (error) {
+                document.getElementById("errorMessage").textContent = error.message;
+            }
+        }
+
+        function getWeatherByLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    let lat = pos.coords.latitude;
+                    let lon = pos.coords.longitude;
+                    fetchWeather(lat, lon, "Your Location");
+                }, () => {
+                    document.getElementById("errorMessage").textContent = "Location access denied";
+                });
+            } else {
+                document.getElementById("errorMessage").textContent = "Geolocation not supported";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
